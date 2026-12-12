@@ -657,4 +657,21 @@
     <string name="multiplayer_error_discovery_failed">Discovery failed</string>
     <string name="multiplayer_error_lan_init_failed">Failed to initialize LAN session</string>
     <string name="multiplayer_error_permission_denied">Required permissions not granted</string>
+    <string name="mp_mode">Multiplayer (LAN)</string>
+    <string name="mp_player_name">Multiplayer player name</string>
+    <string name="mp_host_address">Host IP address</string>
+    <string name="mp_host_address_summary">Only used when joining. Example: 192.168.1.20</string>
+    <string name="mp_mode_off">Off</string>
+    <string name="mp_mode_host">Host a game</string>
+    <string name="mp_mode_join">Join a game</string>
+    <string-array name="mp_mode_entries">
+        <item>@string/mp_mode_off</item>
+        <item>@string/mp_mode_host</item>
+        <item>@string/mp_mode_join</item>
+    </string-array>
+    <string-array name="mp_mode_values">
+        <item>off</item>
+        <item>host</item>
+        <item>join</item>
+    </string-array>
 </resources>
