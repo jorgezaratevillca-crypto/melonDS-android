@@ -23,6 +23,8 @@
 #include "performancehint/PerformanceHintManagerFactory.h"
 
 #include "Platform.h"
+#include "net/MPInterface.h"
+#include "net/LAN.h"
 
 enum GbaSlotType {
     NONE = 0,
@@ -474,6 +476,42 @@ Java_me_magnum_melonds_MelonEmulator_stopEmulation(JNIEnv* env, jobject thiz)
     globalCameraManager = nullptr;
 
     delete androidCameraHandler;
+}
+
+JNIEXPORT jboolean JNICALL
+Java_me_magnum_melonds_MelonEmulator_multiplayerHost(JNIEnv* env, jobject thiz, jstring playerName, jint maxPlayers)
+{
+    const char* name = env->GetStringUTFChars(playerName, nullptr);
+    melonDS::MPInterface::Set(melonDS::MPInterface_LAN);
+    auto* lan = static_cast<melonDS::LAN*>(&melonDS::MPInterface::Get());
+    bool ok = lan->StartHost(name, maxPlayers);
+    env->ReleaseStringUTFChars(playerName, name);
+    if (!ok)
+        melonDS::MPInterface::Set(melonDS::MPInterface_Dummy);
+    return ok ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL
+Java_me_magnum_melonds_MelonEmulator_multiplayerJoin(JNIEnv* env, jobject thiz, jstring playerName, jstring hostAddress)
+{
+    const char* name = env->GetStringUTFChars(playerName, nullptr);
+    const char* host = env->GetStringUTFChars(hostAddress, nullptr);
+    melonDS::MPInterface::Set(melonDS::MPInterface_LAN);
+    auto* lan = static_cast<melonDS::LAN*>(&melonDS::MPInterface::Get());
+    bool ok = lan->StartClient(name, host);
+    env->ReleaseStringUTFChars(playerName, name);
+    env->ReleaseStringUTFChars(hostAddress, host);
+    if (!ok)
+        melonDS::MPInterface::Set(melonDS::MPInterface_Dummy);
+    return ok ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT void JNICALL
+Java_me_magnum_melonds_MelonEmulator_multiplayerStop(JNIEnv* env, jobject thiz)
+{
+    if (melonDS::MPInterface::GetType() == melonDS::MPInterface_LAN)
+        static_cast<melonDS::LAN*>(&melonDS::MPInterface::Get())->EndSession();
+    melonDS::MPInterface::Set(melonDS::MPInterface_Dummy);
 }
 
 JNIEXPORT void JNICALL
