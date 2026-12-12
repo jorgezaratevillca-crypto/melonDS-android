@@ -52,4 +52,26 @@
             android:title="@string/restore_external_layout"
             app:isPreferenceVisible="false"
             app:iconSpaceReserved="false" />
+
+    <ListPreference
+            android:key="mp_mode"
+            android:title="@string/mp_mode"
+            app:useSimpleSummaryProvider="true"
+            android:entries="@array/mp_mode_entries"
+            android:entryValues="@array/mp_mode_values"
+            android:defaultValue="off"
+            app:iconSpaceReserved="false" />
+
+    <EditTextPreference
+            android:key="mp_player_name"
+            android:title="@string/mp_player_name"
+            android:defaultValue="Player"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+    <EditTextPreference
+            android:key="mp_host_address"
+            android:title="@string/mp_host_address"
+            android:summary="@string/mp_host_address_summary"
+            app:iconSpaceReserved="false" />
 </PreferenceScreen>
