@@ -84,6 +84,19 @@ class AndroidEmulatorManager(
         }
     }
 
+    private fun setupMultiplayer() {
+        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+        val mode = prefs.getString("mp_mode", "off") ?: "off"
+        val playerName = prefs.getString("mp_player_name", "Player")?.ifBlank { "Player" } ?: "Player"
+        val hostAddress = prefs.getString("mp_host_address", "")?.trim().orEmpty()
+
+        MelonEmulator.multiplayerStop()
+        when (mode) {
+            "host" -> MelonEmulator.multiplayerHost(playerName, 8)
+            "join" -> if (hostAddress.isNotEmpty()) MelonEmulator.multiplayerJoin(playerName, hostAddress)
+        }
+    }
+
     override suspend fun loadRom(rom: Rom, cheats: List<Cheat>): RomLaunchResult {
         return withContext(Dispatchers.IO) {
             val fileRomDocument = DocumentFile.fromSingleUri(context, rom.uri) ?: return@withContext RomLaunchResult.LaunchFailedRomNotFound
@@ -107,6 +120,8 @@ class AndroidEmulatorManager(
                 RomGbaSlotConfig.MotionPakHomebrew -> MelonEmulator.GbaSlotType.MOTION_PAK_HOMEBREW
                 RomGbaSlotConfig.MotionPakRetail -> MelonEmulator.GbaSlotType.MOTION_PAK_RETAIL
             }
+
+            setupMultiplayer()
 
             val loadResult = MelonEmulator.loadRom(
                 romUri = romUri,
