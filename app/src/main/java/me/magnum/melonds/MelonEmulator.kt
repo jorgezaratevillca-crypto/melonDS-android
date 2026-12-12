@@ -97,6 +97,14 @@ object MelonEmulator {
 
 	external fun stopEmulation()
 
+    /** Starts a LAN multiplayer session as host. Call before loading the ROM. */
+    external fun multiplayerHost(playerName: String, maxPlayers: Int): Boolean
+
+    /** Joins a LAN multiplayer session hosted at [hostAddress] (IP). Call before loading the ROM. */
+    external fun multiplayerJoin(playerName: String, hostAddress: String): Boolean
+
+    external fun multiplayerStop()
+
     fun saveState(path: Uri): Boolean {
         return saveStateInternal(path.toString())
     }
